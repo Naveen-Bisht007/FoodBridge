@@ -1,0 +1,443 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, sans-serif;
+    color: #173b2a;
+    background: #f4f8f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    background: #176b45;
+    color: white;
+    padding: 24px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+header h1 {
+    margin-bottom: 6px;
+}
+
+header p {
+    margin: 0;
+}
+
+.badge {
+    background: #ffffff;
+    color: #176b45;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #dce8df;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px #173b2a0a;
+}
+
+form {
+    display: grid;
+    gap: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b9cdbf;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+    color: #173b2a;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 15px;
+    background: #176b45;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:hover {
+    background: #105234;
+}
+
+button:focus-visible, input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #79c99b;
+    outline-offset: 2px;
+}
+
+form button {
+    margin-top: 14px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+}
+
+.stack {
+    display: grid;
+    gap: 12px;
+}
+
+.donation-card {
+    border: 1px solid #dce8df;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.donation-card:hover,
+.donation-card.selected {
+    border-color: #176b45;
+    background: #edf8f0;
+}
+
+.donation-card h3 {
+    margin-bottom: 8px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e3f3e7;
+    color: #176b45;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+#response-output {
+    background: #10291e;
+    color: #d7f8e3;
+    padding: 14px;
+    border-radius: 10px;
+    min-height: 140px;
+    max-height: 400px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #587263;
+}
+
+@media (max-width: 950px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+.donation-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    color: #173b2a;
+    border: 1px solid #dce8df;
+    border-left: 4px solid #79c99b;
+    padding: 14px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.donation-card:hover {
+    background: #edf8f0;
+    border-color: #176b45;
+}
+
+.donation-card.selected {
+    background: #edf8f0;
+    border-color: #176b45;
+    border-left-width: 4px;
+}
+
+.donation-card h3 {
+    margin: 0 0 6px;
+}
+
+.donation-card p {
+    margin: 0 0 8px;
+    color: #587263;
+}
+
+#response-output {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Donation status badges */
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+}
+
+.status-available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-reserved {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.status-accepted {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-pickup_assigned {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.status-collected {
+    background: #cffafe;
+    color: #0e7490;
+}
+
+.status-delivered {
+    background: #166534;
+    color: #ffffff;
+}
+
+.status-expired {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-cancelled {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.match-results:not(:empty) {
+    margin-top: 24px;
+}
+
+.match-results h3 {
+    margin-bottom: 12px;
+}
+
+.match-card {
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid #dce8df;
+    border-left: 4px solid #79c99b;
+    border-radius: 10px;
+    background: #f7fbf8;
+}
+
+.match-card h4 {
+    margin: 0 0 10px;
+    color: #173b2a;
+}
+
+.match-card p {
+    margin: 6px 0;
+    color: #587263;
+    font-size: 0.9rem;
+}
+
+.match-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.match-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Custody timeline */
+
+.history-results:not(:empty) {
+    margin-top: 24px;
+}
+
+.history-results h3 {
+    margin-bottom: 16px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 12px;
+}
+
+.timeline-marker {
+    position: relative;
+}
+
+.timeline-marker::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #176b45;
+    z-index: 1;
+}
+
+.timeline-item:not(:last-child)
+.timeline-marker::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    bottom: 0;
+    left: 9px;
+    width: 2px;
+    background: #b9d9c3;
+}
+
+.timeline-content {
+    padding-bottom: 18px;
+}
+
+.timeline-content p {
+    margin: 6px 0;
+    font-size: 0.85rem;
+    color: #587263;
+}
+
+.timeline-content .timeline-actor {
+    font-weight: bold;
+    color: #173b2a;
+}
+
+.timeline-content small {
+    color: #587263;
+    font-size: 0.75rem;
+}
+
+.actions button:disabled {
+    background: #d9e2de;
+    color: #718078;
+    border-color: #d9e2de;
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+    box-shadow: none;
+}
+
+.actions button:disabled:hover {
+    background: #d9e2de;
+    color: #718078;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Dashboard metrics */
+.dashboard-metrics {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.metric-card {
+    background: #ffffff;
+    border: 1px solid #dce8df;
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 4px 12px rgba(20, 70, 45, 0.06);
+}
+
+.metric-card p {
+    margin: 0 0 8px;
+    color: #52675a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.metric-card h2 {
+    margin: 0;
+    color: #176b46;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+@media (max-width: 850px) {
+    .dashboard-metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-metrics {
+        grid-template-columns: 1fr;
+    }
+}

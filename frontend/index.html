@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge | Surplus Food Rescue</title>
+    <link rel="stylesheet" href="/static/style.css?v=5">
+    <script src="/static/script.js?v=8" defer></script>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>FoodBridge</h1>
+            <p>Connecting surplus food with communities in need.</p>
+        </div>
+        <span class="badge">Prototype</span>
+    </header>
+
+    <section class="dashboard-metrics">
+        <article class="metric-card">
+            <p>Total donations</p>
+            <h2 id="metric-total">0</h2>
+        </article>
+
+        <article class="metric-card">
+            <p>Available</p>
+            <h2 id="metric-available">0</h2>
+        </article>
+
+        <article class="metric-card">
+            <p>Active rescues</p>
+            <h2 id="metric-active">0</h2>
+        </article>
+
+        <article class="metric-card">
+            <p>Delivered meals</p>
+            <h2 id="metric-delivered">0</h2>
+        </article>
+    </section>
+
+    <main>
+        <section class="panel">
+            <h2>1. Donate food</h2>
+
+            <form id="donation-form">
+                <label for="donor-id">Donor organization ID</label>
+                <input id="donor-id" type="number" min="1" required>
+
+                <label for="food-name">Food name</label>
+                <input id="food-name" required>
+
+                <label for="quantity">Meals available</label>
+                <input id="quantity" type="number" min="1"
+                       max="10000" required>
+
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="cooked_food">Cooked food</option>
+                    <option value="packaged_food">Packaged food</option>
+                    <option value="fruits_vegetables">Fruits & vegetables</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="diet">Dietary type</label>
+                <select id="diet">
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="non_vegetarian">Non-vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                </select>
+
+                <label for="prepared-at">Prepared at</label>
+                <input id="prepared-at" type="datetime-local" required>
+
+                <label for="deadline">Pickup deadline</label>
+                <input id="deadline" type="datetime-local" required>
+
+                <label for="best-before">Best before</label>
+                <input id="best-before" type="datetime-local" required>
+
+                <label for="latitude">Latitude</label>
+                <input id="latitude" type="number" step="any"
+                       min="-90" max="90" required>
+
+                <label for="longitude">Longitude</label>
+                <input id="longitude" type="number" step="any"
+                       min="-180" max="180" required>
+
+                <button type="submit">Create donation</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="section-header">
+                <h2>2. Donations</h2>
+                <button id="refresh-btn" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <p>Select a donation to manage its rescue workflow.</p>
+            <div id="donation-list" class="stack">
+                <p>No donations loaded yet.</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>3. Rescue workflow</h2>
+            <p id="selected-donation">
+                No donation selected.
+            </p>
+
+            <label for="ngo-id">NGO organization ID</label>
+            <input id="ngo-id" type="number" min="1">
+
+            <label for="volunteer-id">Volunteer user ID</label>
+            <input id="volunteer-id" type="number" min="1">
+
+            <div class="actions">
+                <button id="matches-btn" type="button">
+                    Find matching NGOs
+                </button>
+                <button id="reserve-btn" type="button">
+                    Reserve
+                </button>
+                <button id="accept-btn" type="button">
+                    Accept
+                </button>
+                <button id="assign-btn" type="button">
+                    Assign volunteer
+                </button>
+                <button id="collect-btn" type="button">
+                    Collect food
+                </button>
+                <button id="deliver-btn" type="button">
+                    Deliver food
+                </button>
+                <button id="history-btn" type="button">
+                    View custody history
+                </button>
+            </div>
+
+            <div id="match-results" class="match-results"></div>
+            <div id="history-results" class="history-results"></div>
+
+            <h3>Response</h3>
+            <pre id="response-output" aria-live="polite">
+Ready.
+            </pre>
+        </section>
+    </main>
+
+    <footer>
+        FoodBridge · Surplus food redistribution prototype
+    </footer>
+</body>
+</html>
