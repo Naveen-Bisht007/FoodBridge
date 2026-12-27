@@ -38,6 +38,46 @@ import json
 
 from app.database import get_connection
 
+def calculate_match_score(
+    distance_km: float,
+    quantity_meals: int,
+    capacity_meals: int
+) -> dict:
+    """
+    Calculate a transparent NGO matching priority score.
+
+    Assumes capacity and dietary eligibility have
+    already been checked.
+    """
+
+    if distance_km < 0:
+        raise ValueError("Distance cannot be negative")
+
+    if quantity_meals <= 0 or capacity_meals <= 0:
+        raise ValueError("Meals and capacity must be positive")
+
+    if capacity_meals < quantity_meals:
+        raise ValueError("Insufficient capacity")
+
+    distance_score = max(
+        0.0,
+        100.0 - distance_km * 10
+    )
+
+    utilization = (
+        quantity_meals / capacity_meals
+    ) * 100
+
+    priority_score = (
+        distance_score * 0.70
+        + utilization * 0.30
+    )
+
+    return {
+        "priority_score": round(priority_score, 2),
+        "distance_score": round(distance_score, 2),
+        "capacity_utilization": round(utilization, 2)
+    }
 
 def find_matches(donation_id: int) -> list:
 
@@ -90,18 +130,26 @@ def find_matches(donation_id: int) -> list:
             ngo["longitude"]
         )
 
+        score = calculate_match_score(
+            distance,
+            donation["quantity_meals"],
+            ngo["capacity_meals"]
+            )
+
         matches.append({
             "ngo_id": ngo["id"],
             "ngo_name": ngo["name"],
             "capacity_meals": ngo["capacity_meals"],
-            "distance_km": round(distance, 2)
-        })
+            "distance_km": round(distance, 2),
+            **score
+            })
 
     matches.sort(
-        key=lambda match: (
-            match["distance_km"],
-            match["ngo_id"]
-        )
+    key=lambda match: (
+        -match["priority_score"],
+        match["distance_km"],
+        match["ngo_id"]
+    )
     )
 
     return matches

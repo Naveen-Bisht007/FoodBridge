@@ -441,3 +441,40 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* Smart NGO matching */
+
+.match-rank {
+    font-weight: 700;
+    color: #64748b;
+}
+
+.match-score {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #15803d;
+    margin-top: 12px;
+}
+
+.match-progress {
+    width: 100%;
+    height: 10px;
+    accent-color: #16a34a;
+    margin: 12px 0;
+}
+
+.best-match {
+    border: 2px solid #22c55e;
+    background: #f0fdf4;
+}
+
+.best-match-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: 10px;
+}

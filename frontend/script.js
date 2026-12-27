@@ -259,12 +259,24 @@ function renderMatches(matches) {
         return;
     }
 
-    matches.forEach(ngo => {
+    matches.forEach((ngo, index) => {
         const card = document.createElement("article");
         card.className = "match-card";
 
+        const rank = document.createElement("span");
+        rank.className = "match-rank";
+        rank.textContent = `#${index + 1}`;
+
         const name = document.createElement("h4");
         name.textContent = ngo.ngo_name;
+
+        const score = document.createElement("div");
+        score.className = "match-score";
+        score.textContent =
+            `${ngo.priority_score.toFixed(2)} / 100`;
+
+        const scoreLabel = document.createElement("small");
+        scoreLabel.textContent = "Priority Score";
 
         const distance = document.createElement("p");
         distance.textContent =
@@ -273,6 +285,19 @@ function renderMatches(matches) {
         const capacity = document.createElement("p");
         capacity.textContent =
             `🍽 Capacity: ${ngo.capacity_meals} meals`;
+
+        const distanceScore = document.createElement("p");
+        distanceScore.textContent =
+            `Distance score: ${ngo.distance_score.toFixed(2)}`;
+
+        const utilization = document.createElement("p");
+        utilization.textContent =
+            `Capacity utilization: ${ngo.capacity_utilization.toFixed(2)}%`;
+
+        const progress = document.createElement("progress");
+        progress.max = 100;
+        progress.value = ngo.priority_score;
+        progress.className = "match-progress";
 
         const reserve = document.createElement("button");
         reserve.type = "button";
@@ -294,7 +319,29 @@ function renderMatches(matches) {
             });
         });
 
-        card.append(name, distance, capacity, reserve);
+        card.append(rank);
+
+        if (index === 0) {
+            card.classList.add("best-match");
+
+            const badge = document.createElement("span");
+            badge.className = "best-match-badge";
+            badge.textContent = "⭐ Best Match";
+            card.append(badge);
+        }
+
+        card.append(
+            name,
+            score,
+            scoreLabel,
+            progress,
+            distance,
+            capacity,
+            distanceScore,
+            utilization,
+            reserve
+        );
+
         container.append(card);
     });
 }
